@@ -54,6 +54,15 @@
           }
         ]
       }
+    },
+    "field6": {
+      "type": "string",
+      "format": "binary",
+      "description": "binary data"
+    },
+    "field7": {
+      "type": "string",
+      "format": "date-time"
     }
   }
 }
