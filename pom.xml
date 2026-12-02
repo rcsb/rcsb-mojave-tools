@@ -78,16 +78,12 @@
 
         <!-- SOURCES OF SCHEMAS FOR EXTERNAL DATA -->
 
-        <!-- uniprot -->
-        <uniprot.xsd.schema.source.url>https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/</uniprot.xsd.schema.source.url>
-        <uniprot.xsd.schema.name>uniprot.xsd</uniprot.xsd.schema.name>
+        <!-- uniprot, a fixed copy of the UniProt KB xsd schema (see the file header) -->
+        <uniprot.xsd.schema.file>src/main/resources/xsd-schemas/uniprot.xsd</uniprot.xsd.schema.file>
 
         <!-- NCBI esummary.fcgi xsd schema location -->
         <ncbi.xsd.esummary.schema.file>src/main/resources/xsd-schemas/ncbi-esummary.xsd</ncbi.xsd.esummary.schema.file>
         <ncbi.xsd.efetch.schema.file>src/main/resources/xsd-schemas/ncbi-efetch.xsd</ncbi.xsd.efetch.schema.file>
-
-        <!-- where we store downloaded XSD schema for uniprot -->
-        <uniprot.xsd.schema.download.location>generated-sources/xsd/uniprot</uniprot.xsd.schema.download.location>
 
         <!-- where we store auto generated classes from XSD schema for uniprot -->
         <uniprot.auto.gen.classes.location>generated-sources/xjc/uniprot</uniprot.auto.gen.classes.location>
@@ -348,39 +344,6 @@
                 </executions>
             </plugin>
 
-            <!-- Downloads files in part of maven build -->
-            <plugin>
-
-                <groupId>com.googlecode.maven-download-plugin</groupId>
-                <artifactId>download-maven-plugin</artifactId>
-                <version>1.3.0</version>
-
-                <configuration>
-                    <!-- plugin is caching the downloaded file, getting it from .m2 folder. When skipping cache
-                            the file will be downloaded every time maven runs (needed because the file may change) -->
-                    <skipCache>true</skipCache>
-                </configuration>
-
-                <executions>
-
-                    <!-- UniProt KB -->
-                    <execution>
-                        <!-- the wget goal actually binds itself to this phase by default -->
-                        <phase>initialize</phase>
-                        <id>download-uniprot-schema</id>
-                        <goals>
-                            <goal>wget</goal>
-                        </goals>
-                        <configuration>
-                            <url>${uniprot.xsd.schema.source.url}/${uniprot.xsd.schema.name}</url>
-                            <outputFileName>${uniprot.xsd.schema.name}</outputFileName>
-                            <outputDirectory>${project.build.directory}/${uniprot.xsd.schema.download.location}</outputDirectory>
-                        </configuration>
-                    </execution>
-
-                </executions>
-            </plugin>
-
             <!-- Build Java classes from schema files (XSD, DTD) using XJC tool -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
@@ -400,7 +363,7 @@
                             <packageName>${uniprot.auto.package}</packageName>
                             <extension>true</extension>
                             <sources>
-                                <source>${project.build.directory}/${uniprot.xsd.schema.download.location}/${uniprot.xsd.schema.name}</source>
+                                <source>${uniprot.xsd.schema.file}</source>
                             </sources>
                             <xjbSources>
                                 <xjbSource>src/main/resources/jaxb-bindings/uniprot.xjb</xjbSource>

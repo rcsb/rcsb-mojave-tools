@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 - BSON validation schemas: a string with the `binary` format is mapped to `bsonType: binData` (the format is removed)
+- The UniProt KB xsd schema is a fixed copy in the repository instead of being downloaded on every build. It keeps the
+  `http://uniprot.org/uniprot` namespace of the classes released up to 1.9.0, UniProt now publishes it with `https`
 
 ## [1.9.1] - 2025-08-22
 - Generate validation schemas for all files in the directory
