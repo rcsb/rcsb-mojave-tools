@@ -23,4 +23,6 @@ public class MetaSchemaType {
     public static final String DATE = "date";
     public static final String DATE_TIME = "date-time";
     public static final String TIME = "time";
+    public static final String BINARY = "binary";
+    public static final String BIN_DATA = "binData";
 }

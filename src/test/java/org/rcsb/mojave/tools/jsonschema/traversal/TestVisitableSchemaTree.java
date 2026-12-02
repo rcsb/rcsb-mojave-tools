@@ -84,6 +84,18 @@ public class TestVisitableSchemaTree {
 
         assertTrue(schema.get("properties").get("field5").has("bsonType"));
         assertTrue(schema.get("properties").get("field5").get("items").has("anyOf"));
+
+        JsonNode binary = schema.get("properties").get("field6");
+        assertEquals("binData", binary.get("bsonType").textValue());
+        assertFalse(binary.has("type"));
+        assertFalse(binary.has("format"));
+        assertTrue(binary.has("description"));
+
+        JsonNode date = schema.get("properties").get("field7");
+        assertEquals("date", date.get("bsonType").textValue());
+        assertFalse(date.has("format"));
+
+        assertEquals("string", schema.get("properties").get("field2").get("properties").get("field3").get("bsonType").textValue());
     }
 
     @Test
