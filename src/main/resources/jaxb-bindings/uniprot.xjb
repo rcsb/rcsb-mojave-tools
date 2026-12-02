@@ -4,7 +4,7 @@
               xmlns:xjc="http://java.sun.com/xml/ns/jaxb/xjc"
               xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
-    <jaxb:bindings schemaLocation="../xsd-schemas/uniprot.xsd" node="/xs:schema">
+    <jaxb:bindings schemaLocation="../../../../target/generated-sources/xsd/uniprot/uniprot.xsd" node="/xs:schema">
 
         <jaxb:globalBindings localScoping="toplevel" enableJavaNamingConventions="true">
             <jaxb:javaType name="java.util.Date" xmlType="xs:date"/>
