@@ -18,6 +18,9 @@ import java.util.Map;
  * Annotates JSON schema with "bsonType" keyword instead of "type". Used in used in a MongoDB document validator,
  * which enforces that inserted or updated documents are valid against the JSON schema.
  * <p>
+ * A string with a date format ("date", "date-time" or "time") is mapped to "date" and a string with the "binary"
+ * format to "binData"; the format is removed in both cases.
+ * <p>
  * Created on 8/29/18.
  *
  * @author Yana Valasatava
@@ -61,6 +64,10 @@ public class BsonTypeAliasConverter implements Visitor {
             ObjectNode updatedNode;
             if (JsonSchemaNodeUtils.isDate(node)) {
                 updatedNode = ((ObjectNode) node).put(MetaSchemaModifier.BSON_TYPE, MetaSchemaType.DATE);
+                updatedNode.remove(MetaSchemaProperty.FORMAT);
+            } else if (JsonSchemaNodeUtils.isBinary(node)) {
+                // a string with the "binary" format is stored as BSON binary data
+                updatedNode = ((ObjectNode) node).put(MetaSchemaModifier.BSON_TYPE, MetaSchemaType.BIN_DATA);
                 updatedNode.remove(MetaSchemaProperty.FORMAT);
             } else {
                 updatedNode = ((ObjectNode) node).put(MetaSchemaModifier.BSON_TYPE, bsonAliases.get(jsonType));

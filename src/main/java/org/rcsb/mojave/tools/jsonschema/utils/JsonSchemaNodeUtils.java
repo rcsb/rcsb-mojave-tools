@@ -32,6 +32,18 @@ public class JsonSchemaNodeUtils {
                     || node.get(MetaSchemaProperty.FORMAT).asText().equals(MetaSchemaType.TIME));
     }
 
+    /**
+     * Returns whether the node describes binary data: a string with the "binary" format.
+     *
+     * @param node schema node
+     * @return whether the node is a string with the "binary" format
+     */
+    public static boolean isBinary(JsonNode node) {
+        return hasType(node) && node.get(MetaSchemaProperty.TYPE).asText().equals(MetaSchemaType.STRING)
+                && node.has(MetaSchemaProperty.FORMAT)
+                && node.get(MetaSchemaProperty.FORMAT).asText().equals(MetaSchemaType.BINARY);
+    }
+
     public static boolean isObject(JsonNode node) {
         return hasType(node) && node.get(MetaSchemaProperty.TYPE).asText().equals(MetaSchemaType.OBJECT);
     }
